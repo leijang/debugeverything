@@ -43,14 +43,14 @@
 
 | 项 | 值 |
 |---|---|
-| 技术基座 | **.NET 8（LTS）+ C# 12**，同一套语言覆盖云侧与现场 Agent |
+| 技术基座 | **.NET 10（LTS）+ C# 14**，同一套语言覆盖云侧与现场 Agent（2026-11-19 确认） |
 | 框架策略 | **不使用 ABP**；使用原生 ASP.NET Core + EF Core，避免开源使用者被重型框架版本绑定 |
 | 云侧后端 | ASP.NET Core（Web API 控制器）+ EF Core 8 + Npgsql |
 | 数据库 | PostgreSQL 16 |
 | 后台任务 | Hangfire（PostgreSQL 存储），承载取证调度、复现/修复作业、通知重试 |
 | 实时推送 | SignalR（复现过程日志、任务进度） |
 | 前端 | React 18 + TypeScript + Vite + Ant Design（中后台） |
-| 现场 Agent | .NET 8 Worker Service，自包含单文件发布（win-x64 / linux-x64 / linux-arm64） |
+| 现场 Agent | .NET 10 Worker Service，自包含单文件发布（win-x64 / linux-x64 / linux-arm64） |
 | 现场 Agent UI | 本地 Kestrel 只监听 127.0.0.1，带访问令牌 |
 | 对象存储 | 本地磁盘目录为默认；S3 兼容（MinIO）为可选项 |
 | Git 操作 | 调用 `git` CLI（worktree / clone / commit），不引 LibGit2Sharp（其 worktree 支持不足） |
@@ -116,7 +116,7 @@
 
 ### 外部框架文档
 
-- .NET 8：https://learn.microsoft.com/zh-cn/dotnet/
+- .NET 10：https://learn.microsoft.com/zh-cn/dotnet/
 - ASP.NET Core：https://learn.microsoft.com/zh-cn/aspnet/core/
 - EF Core：https://learn.microsoft.com/zh-cn/ef/core/
 - Hangfire：https://docs.hangfire.io/
