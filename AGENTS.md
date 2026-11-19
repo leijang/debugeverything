@@ -42,7 +42,7 @@ DebugHelper 是一个**开源、企业自行部署**的现场故障闭环平台�
 ```bash
 # 构建与测试
 dotnet build DebugHelper.slnx -c Debug
-dotnet test DebugHelper.slnx
+pwsh ./tools/test.ps1                                  # 跑全部测试（xUnit v3 进程内，不用 dotnet test）
 
 # 服务端 + 管理台（同一个进程，Blazor Server）
 dotnet run --project src/DebugHelper.Server            # http://localhost:5080（管理台在 /）

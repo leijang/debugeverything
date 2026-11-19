@@ -80,7 +80,7 @@
 | `{{目标集成分支}}` | `main` |
 | `{{需求分支前缀}}` | `codex/`（如 `codex/001-site-agent-skeleton`） |
 | `{{构建命令}}` | `dotnet build DebugHelper.slnx -c Debug` |
-| `{{测试命令}}` | `dotnet test DebugHelper.slnx` |
+| `{{测试命令}}` | `pwsh ./tools/test.ps1`（逐项目 `dotnet run`，xUnit v3 + MTP；不用 `dotnet test`） |
 | `{{宿主启动方式}}` | `dotnet run --project src/DebugHelper.Server`（默认 http://localhost:5080，管理台在 `/`，API 在 `/api/v1`）；整套 `docker compose -f deploy/docker-compose.yml up` |
 | `{{框架文档路径}}` | 见「权威文档入口」 |
 | `{{需求数据库隔离方式}}` | 每个需求一个 PostgreSQL 数据库 `debughelper_feat_<需求编号>`，连接串走环境变量 `DEBUGHELPER_DB_CONNECTION`（开发期用 `dotnet user-secrets`），禁止写进仓库 |
