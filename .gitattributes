@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+*.cs        text diff=csharp
+*.csproj    text
+*.slnx      text
+*.md        text
+*.json      text
+*.yml       text
+*.yaml      text
+*.ps1       text eol=crlf
+*.sh        text eol=lf
+
+*.png       binary
+*.jpg       binary
+*.gif       binary
+*.zip       binary
+*.tar.zst   binary
+*.pfx       binary

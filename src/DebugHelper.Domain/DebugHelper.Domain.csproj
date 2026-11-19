@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>领域模型与规则：现场、程序、工单状态机、证据与发布规则。不依赖 EF/ASP.NET/HTTP。</Description>
+  </PropertyGroup>
+
+</Project>

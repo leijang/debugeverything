@@ -1,0 +1,24 @@
+# 云侧服务镜像：多阶段构建，产物不含 SDK。
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+# 先只拷贝工程文件，利用层缓存避免每次改代码都重新 restore
+COPY global.json Directory.Build.props Directory.Packages.props ./
+COPY src/DebugHelper.Contracts/DebugHelper.Contracts.csproj src/DebugHelper.Contracts/
+COPY src/DebugHelper.Domain/DebugHelper.Domain.csproj src/DebugHelper.Domain/
+COPY src/DebugHelper.Application/DebugHelper.Application.csproj src/DebugHelper.Application/
+COPY src/DebugHelper.Infrastructure/DebugHelper.Infrastructure.csproj src/DebugHelper.Infrastructure/
+COPY src/DebugHelper.Server/DebugHelper.Server.csproj src/DebugHelper.Server/
+RUN dotnet restore src/DebugHelper.Server/DebugHelper.Server.csproj -m:1
+
+COPY src/ src/
+RUN dotnet publish src/DebugHelper.Server/DebugHelper.Server.csproj -c Release -o /app -m:1 --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:8080 \
+    DOTNET_RUNNING_IN_CONTAINER=true
+EXPOSE 8080
+COPY --from=build /app .
+USER $APP_UID
+ENTRYPOINT ["dotnet", "DebugHelper.Server.dll"]

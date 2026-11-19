@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>组合根：Web API + SignalR + 前端静态资源托管。</Description>
+    <UserSecretsId>debughelper-server</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DebugHelper.Application\DebugHelper.Application.csproj" />
+    <ProjectReference Include="..\DebugHelper.Infrastructure\DebugHelper.Infrastructure.csproj" />
+    <ProjectReference Include="..\DebugHelper.Contracts\DebugHelper.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Description>Windows 交互会话内辅助程序：截图/录屏采集，由 Agent 通过命名管道触发（服务在 Session 0 截不到用户桌面）。</Description>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,28 @@
+<Project>
+
+  <!--
+    全局编译属性。改这里等于改所有项目，必须走评审。
+    规则来源：specs/开发规范.md §1、§2。
+  -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- 领域 / 应用 / 协议层：警告即错误（开发规范 §1） -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Domain')) Or $(MSBuildProjectName.EndsWith('.Application')) Or $(MSBuildProjectName.EndsWith('.Contracts'))">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- 测试项目统一声明为不可打包 -->
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('DebugHelper.')) And $(MSBuildProjectName.EndsWith('.Tests'))">
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+</Project>

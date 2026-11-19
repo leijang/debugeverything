@@ -1,0 +1,64 @@
+name: debughelper
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: debughelper-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: debughelper
+      POSTGRES_USER: debughelper
+      POSTGRES_PASSWORD: ${DEBUGHELPER_DB_PASSWORD:-debughelper}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U debughelper -d debughelper"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.server
+    container_name: debughelper-server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      DEBUGHELPER_DB_CONNECTION: Host=postgres;Port=5432;Database=debughelper;Username=debughelper;Password=${DEBUGHELPER_DB_PASSWORD:-debughelper}
+      DEBUGHELPER_STORAGE_PROVIDER: local
+      DEBUGHELPER_STORAGE_PATH: /data/storage
+      DEBUGHELPER_KEYS_PATH: /data/keys
+    ports:
+      - "5080:8080"
+    volumes:
+      - storage:/data
+
+  # 复现与修复引擎。默认不启动；需要时 `docker compose --profile agent up -d`
+  cloudagent:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.cloudagent
+    container_name: debughelper-cloudagent
+    restart: unless-stopped
+    profiles: ["agent"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      DEBUGHELPER_DB_CONNECTION: Host=postgres;Port=5432;Database=debughelper;Username=debughelper;Password=${DEBUGHELPER_DB_PASSWORD:-debughelper}
+      DEBUGHELPER_WORKSPACE_PATH: /data/workspace
+    volumes:
+      - workspace:/data
+
+volumes:
+  pgdata:
+  storage:
+  workspace:

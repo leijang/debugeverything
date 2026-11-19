@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Description>被监控的示例程序：用于端到端验证与接入文档演示，可注入故障。</Description>
+  </PropertyGroup>
+
+</Project>
