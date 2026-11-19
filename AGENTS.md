@@ -6,7 +6,7 @@
 ## 1. 这个项目是什么
 
 DebugHelper 是一个**开源、企业自行部署**的现场故障闭环平台：现场 Agent 发现异常并取证上传，
-云侧 Agent 凭源码复现、修复、出包，现场 Agent 升级并回滚。技术基座 .NET 10 + React。
+云侧 Agent 凭源码复现、修复、出包，现场 Agent 升级并回滚。技术基座 .NET 10 + Blazor Server。
 **不做 SaaS、不做商业版、不引入重型框架。**
 
 一句话事实见 [specs/PROJECT-CONTEXT.md](specs/PROJECT-CONTEXT.md)；产品目标见 [specs/产品概述.md](specs/产品概述.md)。
@@ -40,15 +40,12 @@ DebugHelper 是一个**开源、企业自行部署**的现场故障闭环平台�
 ## 4. 命令速查
 
 ```bash
-# 后端
+# 构建与测试
 dotnet build DebugHelper.slnx -c Debug
 dotnet test DebugHelper.slnx
-dotnet run --project src/DebugHelper.Server            # http://localhost:5080
 
-# 前端
-pnpm -C web install
-pnpm -C web dev                                        # http://localhost:5173
-pnpm -C web lint && pnpm -C web test && pnpm -C web build
+# 服务端 + 管理台（同一个进程，Blazor Server）
+dotnet run --project src/DebugHelper.Server            # http://localhost:5080（管理台在 /）
 
 # 一键（与 CI 同口径）
 pwsh ./build.ps1        # 或 bash ./build.sh

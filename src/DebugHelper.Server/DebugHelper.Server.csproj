@@ -10,6 +10,7 @@
     <ProjectReference Include="..\DebugHelper.Application\DebugHelper.Application.csproj" />
     <ProjectReference Include="..\DebugHelper.Infrastructure\DebugHelper.Infrastructure.csproj" />
     <ProjectReference Include="..\DebugHelper.Contracts\DebugHelper.Contracts.csproj" />
+    <ProjectReference Include="..\DebugHelper.Console\DebugHelper.Console.csproj" />
   </ItemGroup>
 
   <ItemGroup>

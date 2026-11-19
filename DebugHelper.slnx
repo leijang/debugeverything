@@ -7,6 +7,7 @@
     <Project Path="src/DebugHelper.Agent/DebugHelper.Agent.csproj" />
     <Project Path="src/DebugHelper.Application/DebugHelper.Application.csproj" />
     <Project Path="src/DebugHelper.CloudAgent/DebugHelper.CloudAgent.csproj" />
+    <Project Path="src/DebugHelper.Console/DebugHelper.Console.csproj" />
     <Project Path="src/DebugHelper.Contracts/DebugHelper.Contracts.csproj" />
     <Project Path="src/DebugHelper.Domain/DebugHelper.Domain.csproj" />
     <Project Path="src/DebugHelper.Infrastructure/DebugHelper.Infrastructure.csproj" />

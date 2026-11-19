@@ -51,13 +51,13 @@
 | 数据库 | PostgreSQL 16 |
 | 后台任务 | Hangfire（PostgreSQL 存储），承载取证调度、复现/修复作业、通知重试 |
 | 实时推送 | SignalR（复现过程日志、任务进度） |
-| 前端 | React 18 + TypeScript + Vite + Ant Design（中后台） |
+| 前端 | **Blazor Server**（Razor 组件，与后端同进程）+ Ant Design Blazor |
 | 现场 Agent | .NET 10 Worker Service，自包含单文件发布（win-x64 / linux-x64 / linux-arm64） |
 | 现场 Agent UI | 本地 Kestrel 只监听 127.0.0.1，带访问令牌 |
 | 对象存储 | 本地磁盘目录为默认；S3 兼容（MinIO）为可选项 |
 | Git 操作 | 调用 `git` CLI（worktree / clone / commit），不引 LibGit2Sharp（其 worktree 支持不足） |
 | 日志 | Serilog（结构化，JSON 落盘 + 控制台） |
-| 测试 | xUnit + FluentAssertions；集成测试用 Testcontainers（PostgreSQL）；前端 Vitest |
+| 测试 | xUnit + 集成测试用 Testcontainers（PostgreSQL）；管理台用 bUnit；浏览器验收用 Playwright |
 | 部署 | 云侧 Docker Compose 优先 + 裸机安装脚本（Windows/Linux 服务） |
 | 开源协议 | Apache-2.0 |
 
@@ -79,9 +79,9 @@
 |---|---|
 | `{{目标集成分支}}` | `main` |
 | `{{需求分支前缀}}` | `codex/`（如 `codex/001-site-agent-skeleton`） |
-| `{{构建命令}}` | `dotnet build DebugHelper.slnx -c Debug`；前端 `pnpm -C web build` |
-| `{{测试命令}}` | `dotnet test DebugHelper.slnx`；前端 `pnpm -C web test` |
-| `{{宿主启动方式}}` | 后端 `dotnet run --project src/DebugHelper.Server`（默认 http://localhost:5080）；前端 `pnpm -C web dev`（默认 http://localhost:5173）；整套 `docker compose -f deploy/docker-compose.yml up` |
+| `{{构建命令}}` | `dotnet build DebugHelper.slnx -c Debug` |
+| `{{测试命令}}` | `dotnet test DebugHelper.slnx` |
+| `{{宿主启动方式}}` | `dotnet run --project src/DebugHelper.Server`（默认 http://localhost:5080，管理台在 `/`，API 在 `/api/v1`）；整套 `docker compose -f deploy/docker-compose.yml up` |
 | `{{框架文档路径}}` | 见「权威文档入口」 |
 | `{{需求数据库隔离方式}}` | 每个需求一个 PostgreSQL 数据库 `debughelper_feat_<需求编号>`，连接串走环境变量 `DEBUGHELPER_DB_CONNECTION`（开发期用 `dotnet user-secrets`），禁止写进仓库 |
 | `{{归档目录}}` | `.local/archives/`（已进 .gitignore） |
@@ -123,8 +123,7 @@
 - ASP.NET Core：https://learn.microsoft.com/zh-cn/aspnet/core/
 - EF Core：https://learn.microsoft.com/zh-cn/ef/core/
 - Hangfire：https://docs.hangfire.io/
-- React：https://react.dev/
-- Ant Design：https://ant.design/components/overview-cn
-- Vite：https://cn.vitejs.dev/
+- Blazor：https://learn.microsoft.com/zh-cn/aspnet/core/blazor/
+- Ant Design Blazor：https://antblazor.com/
 - PostgreSQL 16：https://www.postgresql.org/docs/16/
 - Apache-2.0：https://www.apache.org/licenses/LICENSE-2.0

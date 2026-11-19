@@ -21,7 +21,7 @@ DebugHelper 把这条链路变成：
 
 ## 技术基座
 
-.NET 10（LTS）+ ASP.NET Core + EF Core/PostgreSQL + React 19 + Ant Design。
+.NET 10（LTS）+ ASP.NET Core + EF Core/PostgreSQL + **Blazor Server**（管理台，与后端同进程）。
 现场 Agent 与云侧服务同一套语言；Agent 自包含发布，现场无需装运行时。
 详见 [specs/技术栈.md](specs/技术栈.md)。
 
@@ -30,8 +30,6 @@ DebugHelper 把这条链路变成：
 | 依赖 | 版本 | 说明 |
 |---|---|---|
 | .NET SDK | 10.0.x | `global.json` 已锁定 |
-| Node.js | >= 22 | 前端 |
-| pnpm | >= 9 | 前端包管理器（禁止 npm/yarn） |
 | PostgreSQL | 16 | 开发期可用 `deploy/docker-compose.yml` |
 | git | 2.x | 云侧 Agent 需要 `git` CLI |
 
@@ -45,9 +43,8 @@ docker compose -f deploy/docker-compose.yml up -d postgres
 dotnet build DebugHelper.slnx -c Debug -m:1
 dotnet run --project src/DebugHelper.Server      # http://localhost:5080
 
-# 3. 前端（首次需先 pnpm install）
-pnpm -C web install
-pnpm -C web dev                                   # http://localhost:5173
+# 3. 服务端 + 管理台（同一进程）
+dotnet run --project src/DebugHelper.Server      # 管理台 http://localhost:5080/
 ```
 
 健康检查：`GET /health`；冒烟：`GET /api/v1/ping`。
@@ -60,8 +57,7 @@ pnpm -C web dev                                   # http://localhost:5173
 ```
 specs/            项目定义与需求规格（先读 AGENTS.md）
 docs/             过程记录、架构决策、接入指南
-src/              .NET 解决方案（Contracts/Domain/Application/Infrastructure/Server/CloudAgent/Agent/Agent.Session）
-web/              React 管理台
+src/              .NET 解决方案（Contracts/Domain/Application/Infrastructure/Server/Console/CloudAgent/Agent/Agent.Desktop/Agent.Session）
 tests/            单元与集成测试
 samples/SampleApp 被监控的示例程序
 deploy/           docker-compose 与安装脚本

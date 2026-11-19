@@ -4,6 +4,10 @@
 
 ## [未发布]
 
+### 变更
+- 管理台前端由 React 19 + Vite 改为 **Blazor Server**（`src/DebugHelper.Console`，Razor 类库，与 Server 同进程）。
+  移除 Node/pnpm/Vite/TypeScript 工具链，整套产品只需 .NET SDK。
+
 ### 新增
 - 项目初始化：规格体系（specs/）、.NET 10 解决方案骨架、Docker Compose 部署基线、React 管理台骨架。
 - 服务端健康检查 `/health` 与冒烟端点 `/api/v1/ping`，Serilog 请求日志。

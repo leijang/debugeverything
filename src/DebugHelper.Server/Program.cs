@@ -15,6 +15,10 @@ try
     builder.Services.AddOpenApi();
     builder.Services.AddHealthChecks();
 
+    // 管理台：Blazor Server 组件库（DebugHelper.Console），与 API 同进程
+    builder.Services.AddRazorComponents()
+        .AddInteractiveServerComponents();
+
     var app = builder.Build();
 
     if (app.Environment.IsDevelopment())
@@ -35,9 +39,13 @@ try
         timeUtc = DateTimeOffset.UtcNow,
     }));
 
-    // 前端静态资源：web 构建产物由 scripts/ 拷入 wwwroot（M1 前端落地后启用）
-    app.UseDefaultFiles();
+    // 前端静态资源（RCL 的 wwwroot 与本地 wwwroot）
     app.UseStaticFiles();
+
+    // Blazor Server：组件交互走 SignalR；antiforgery 是交互式渲染的前提
+    app.UseAntiforgery();
+    app.MapRazorComponents<DebugHelper.Console.App>()
+        .AddInteractiveServerRenderMode();
 
     await app.RunAsync();
 }
