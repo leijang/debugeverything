@@ -1,0 +1,200 @@
+/* 假数据：原型用，不对接任何 API。
+   覆盖：2 个现场、3 个程序、5 条工单（跨状态）、1 次发布记录、1 份证据包。 */
+window.DH_DATA = {
+  sites: [
+    {
+      id: 'site-hz',
+      name: '杭州一厂',
+      region: '浙江杭州',
+      apps: 2,
+      agentVersion: '1.4.2',
+      online: true,
+      lastSeen: '2 分钟前',
+      model: 'mixed',
+    },
+    {
+      id: 'site-sz',
+      name: '苏州二厂',
+      region: '江苏苏州',
+      apps: 1,
+      agentVersion: '1.3.9',
+      online: true,
+      lastSeen: '38 秒前',
+      model: 'webui',
+    },
+    {
+      id: 'site-cd',
+      name: '成都三厂',
+      region: '四川成都',
+      apps: 1,
+      agentVersion: '1.2.0',
+      online: false,
+      lastSeen: '3 小时前',
+      model: 'windowsui',
+    },
+  ],
+
+  apps: [
+    { id: 'app-mes', siteId: 'site-hz', name: 'MES 主系统', uiMode: 'webui', version: '2.3.1', commit: 'a1b2c3d' },
+    { id: 'app-wo', siteId: 'site-hz', name: '工位客户端', uiMode: 'windowsui', version: '1.8.0', commit: 'ff01ea2' },
+    { id: 'app-report', siteId: 'site-sz', name: '报表服务', uiMode: 'webui', version: '0.9.4', commit: '9c7d1b0' },
+  ],
+
+  incidents: [
+    {
+      id: 'INC-2041',
+      title: '报表导出点击后一直转圈，最终 500',
+      siteId: 'site-hz',
+      appId: 'app-mes',
+      severity: 'P1',
+      state: 'Analyzing',
+      trigger: 'auto',
+      createdAt: '2026-11-19 03:12',
+      version: '2.3.1',
+      commit: 'a1b2c3d',
+      summary: '导出接口在订单数 > 5 万时超时，前端无超时提示。',
+    },
+    {
+      id: 'INC-2040',
+      title: '工位客户端启动报「配置文件缺失」',
+      siteId: 'site-hz',
+      appId: 'app-wo',
+      severity: 'P2',
+      state: 'Reproduced',
+      trigger: 'user',
+      createdAt: '2026-11-18 22:41',
+      version: '1.8.0',
+      commit: 'ff01ea2',
+      summary: '升级后首次启动时 config.json 被清理，需人工放回。',
+    },
+    {
+      id: 'INC-2039',
+      title: '排产页面偶发白屏（约 1/200 次）',
+      siteId: 'site-sz',
+      appId: 'app-report',
+      severity: 'P2',
+      state: 'FixProposed',
+      trigger: 'user',
+      createdAt: '2026-11-18 14:05',
+      version: '0.9.4',
+      commit: '9c7d1b0',
+      summary: '前端渲染时 orders 为 null，未做兜底，导致白屏。',
+    },
+    {
+      id: 'INC-2038',
+      title: '现场数据库磁盘占用异常增长',
+      siteId: 'site-cd',
+      appId: 'app-wo',
+      severity: 'P3',
+      state: 'AwaitingBranch',
+      trigger: 'auto',
+      createdAt: '2026-11-17 09:30',
+      version: '1.2.0',
+      commit: '',
+      summary: '每小时日志写入 200MB，疑似轮转配置缺失；现场版本无对应分支。',
+    },
+    {
+      id: 'INC-2037',
+      title: '登录后首次进入工单页报 502',
+      siteId: 'site-hz',
+      appId: 'app-mes',
+      severity: 'P1',
+      state: 'RolledBack',
+      trigger: 'auto',
+      createdAt: '2026-11-16 18:02',
+      version: '2.3.1',
+      commit: 'a1b2c3d',
+      summary: '新版本升级后健康检查通过但接口 502，已自动回滚到 2.3.0。',
+    },
+  ],
+
+  timeline: {
+    'INC-2041': [
+      { at: '03:12', actor: 'system:auto-detect', from: '—', to: '已上报', reason: '检测到连续 3 次 500' },
+      { at: '03:13', actor: 'system:bundle-accept', from: '已上报', to: '分析中', reason: '证据包校验通过（2.1GB 中 5 类证据齐全）' },
+      { at: '03:20', actor: 'system:reproduce', from: '分析中', to: '分析中', reason: 'worktree 建立完成，开始复现' },
+    ],
+    'INC-2039': [
+      { at: '14:05', actor: '张工（现场 IT）', from: '—', to: '已上报', reason: '用户报障：排产页白屏' },
+      { at: '14:09', actor: 'system:reproduce', from: '已上报', to: '分析中', reason: '证据包完整' },
+      { at: '15:22', actor: 'system:reproduce', from: '分析中', to: '已复现', reason: '复现成功：orders 为 null 时渲染崩溃' },
+      { at: '16:40', actor: '云侧 Agent', from: '已复现', to: '已修复待确认', reason: '提交 fix/INC-2039（含回归测试）' },
+    ],
+  },
+
+  evidence: {
+    bundleId: 'b-7f3c9a',
+    size: '212 MB',
+    compression: 'gzip',
+    degraded: false,
+    items: [
+      { id: 'log', kind: 'log', name: 'logs/app-2026-11-19.log', bytes: '48 MB', note: '故障前 30 分钟' },
+      { id: 'db', kind: 'sqlite', name: 'db/mes-03-12.db', bytes: '156 MB', note: '在线备份，含 12 张表' },
+      { id: 'page', kind: 'page', name: 'page/export-500.png', bytes: '820 KB', note: '无头浏览器重放截图' },
+      { id: 'state', kind: 'state', name: 'state/processes.json', bytes: '12 KB', note: '进程/端口/内存' },
+    ],
+  },
+
+  logLines: [
+    '2026-11-19 03:11:58 INFO  [http] GET /api/reports/export 200 142ms',
+    '2026-11-19 03:12:01 INFO  [export] start export task user=u_1024 filter={from:2026-10-01,to:2026-11-19}',
+    '2026-11-19 03:12:01 INFO  [export] matched rows=51203',
+    '2026-11-19 03:12:02 WARN  [export] estimated 480MB payload, streaming',
+    '2026-11-19 03:12:37 WARN  [db] query took 35120ms (threshold 5000ms)',
+    '2026-11-19 03:13:02 ERROR [http] GET /api/reports/export 500 RequestAbortedException: The operation was canceled.',
+    '2026-11-19 03:13:02 ERROR [exception] System.OperationCanceledException: The operation was canceled.',
+    '   at Mes.Export.ReportExporter.ExportAsync(CancellationToken ct) in /opt/mes/Export/ReportExporter.cs:line 88',
+    '   at Mes.Api.Controllers.ReportController.Export(CancellationToken ct) in /opt/mes/Api/ReportController.cs:line 41',
+    '2026-11-19 03:13:02 INFO  [http] client disconnected after 61s',
+    '2026-11-19 03:13:34 INFO  [health] check ok latency=12ms',
+  ],
+
+  repro: {
+    status: 'success',
+    steps: [
+      '1. 检出 a1b2c3d，还原 appsettings.Production.json 与 SQLite 副本',
+      '2. 启动服务，健康检查 /health 通过',
+      '3. POST /api/reports/export（filter 与证据一致）等待 61s',
+      '4. 客户端超时断开，服务端抛出 OperationCanceledException → 500',
+    ],
+    rootCause: '导出未做分页与流式写入，客户端超时断开后取消令牌取消查询，异常被包装成 500 返回。',
+    fix: '改为分页导出 + 后台任务 + 下载凭据；超时返回 202 与任务 id。',
+    tests: '新增 3 个用例：大数据量导出 / 客户端中途断开 / 并发两次导出',
+  },
+
+  diff: [
+    { t: ' ctx', text: ' public async Task<IActionResult> Export(ExportFilter filter, CancellationToken ct)' },
+    { t: 'del', text: '-    var rows = await _db.Orders.Where(...).ToListAsync(ct);' },
+    { t: 'add', text: '+    var job = await _exporter.EnqueueAsync(filter, ct);   // 后台任务，立即返回' },
+    { t: 'add', text: '+    return Accepted(new { jobId = job.Id, downloadUrl = job.DownloadUrl });' },
+  ],
+
+  releases: [
+    {
+      id: 'REL-118',
+      app: 'MES 主系统',
+      version: '2.3.2',
+      status: 'RollingOut',
+      canary: '2 / 12 现场',
+      health: '健康',
+      note: '修复导出超时（INC-2041）',
+    },
+  ],
+
+  nav: [
+    { group: '运营', items: [
+      { key: 'overview', label: '总览' },
+      { key: 'incidents', label: '工单' },
+      { key: 'sites', label: '现场' },
+    ] },
+    { group: '配置', items: [
+      { key: 'onboarding', label: '接入程序' },
+      { key: 'publish', label: '发布', pending: true },
+      { key: 'policy', label: '策略', pending: true },
+      { key: 'audit', label: '审计', pending: true },
+    ] },
+    { group: '现场端', items: [
+      { key: 'report', label: '报障页（P13）' },
+    ] },
+  ],
+};
