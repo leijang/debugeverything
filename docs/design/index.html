@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DebugHelper 管理台 · UI 设计原型</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sider" id="sider">
+        <div class="brand"><span class="dot"></span>DebugHelper</div>
+        <div id="nav"></div>
+      </aside>
+
+      <div class="main">
+        <header class="header">
+          <span class="crumb" id="crumb">现场 / 总览</span>
+          <span class="spacer"></span>
+          <span class="small muted">杭州一厂 ▾</span>
+          <input class="input" style="width: 200px" placeholder="搜索工单 / 现场" />
+          <span class="small">张工</span>
+        </header>
+        <div class="content" id="app"></div>
+      </div>
+    </div>
+
+    <div class="demo-panel">
+      <h4>演示控制（原型专用）</h4>
+      <div class="demo-row" id="demo-states"></div>
+      <div class="demo-row">
+        <button class="chip" id="toggle-anno">显示操作标注</button>
+      </div>
+      <p class="note">
+        空/加载/错误/无权限 用于验收五态；标注显示每个按钮触发的事件与目标状态。
+      </p>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
