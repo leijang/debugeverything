@@ -47,7 +47,7 @@
 |---|---|
 | 技术基座 | **.NET 10（LTS）+ C# 14**，同一套语言覆盖云侧与现场 Agent（2026-11-19 确认） |
 | 框架策略 | **不使用 ABP**；使用原生 ASP.NET Core + EF Core，避免开源使用者被重型框架版本绑定 |
-| 云侧后端 | ASP.NET Core（Web API 控制器）+ EF Core 8 + Npgsql |
+| 云侧后端 | ASP.NET Core（Web API 控制器）+ EF Core 10 + Npgsql |
 | 数据库 | PostgreSQL 16 |
 | 后台任务 | Hangfire（PostgreSQL 存储），承载取证调度、复现/修复作业、通知重试 |
 | 实时推送 | SignalR（复现过程日志、任务进度） |
@@ -73,12 +73,12 @@
 
 ## 5. 项目变量表
 
-> spec-driven-delivery 的 §0 变量，本表是唯一来源。
+> 各 `speceverything-*` skill 引用的项目级变量，本表是唯一来源。
 
 | 占位符 | 本项目取值 |
 |---|---|
-| `{{目标集成分支}}` | `main` |
-| `{{需求分支前缀}}` | `codex/`（如 `codex/001-site-agent-skeleton`） |
+| `{{目标集成分支}}` | `develop`（生产发布分支为 `main`，仅按需由 `develop → main` 发布） |
+| `{{worktree 路径与分支命名}}` | `.agents/worktrees/<需求编号>-<中文主题>/`（分支名 = 目录名；详见 [规格创建规范](规格创建规范.md) §3.3） |
 | `{{构建命令}}` | `dotnet build DebugHelper.slnx -c Debug` |
 | `{{测试命令}}` | `pwsh ./tools/test.ps1`（逐项目 `dotnet run`，xUnit v3 + MTP；不用 `dotnet test`） |
 | `{{宿主启动方式}}` | `dotnet run --project src/DebugHelper.Server`（默认 http://localhost:5080，管理台在 `/`，API 在 `/api/v1`）；整套 `docker compose -f deploy/docker-compose.yml up` |
@@ -110,12 +110,14 @@
 | [开发路线图](开发路线图.md) | 功能编号、里程碑、开发顺序 |
 | [技术栈](技术栈.md) | 选型与理由、禁选清单 |
 | [项目结构](项目结构.md) | 目录骨架与依赖方向 |
+| [全局系统架构](design/架构.md) | 全局 Mermaid 架构图、模块职责与依赖方向（唯一事实源） |
 | [两个 Agent 的技术方案](../docs/架构/两个Agent的技术方案.md) | 现场/云侧 Agent 的进程模型、协作边界与难点解法 |
 | [开发规范](开发规范.md) | 编码、测试、Git、AI 协作规则 |
-| [规格创建规范](规格创建规范.md) | 规格目录、AC 编号、索引状态 |
-| [GUARDRAILS](GUARDRAILS.md) | 阶段边界与禁止越级 |
-| [features/index](features/index.md) | 全部需求规格索引与状态 |
-| [错题本](错题本.md) | 已发生的违规、失效模式与预防措施 |
+| [规格创建规范](规格创建规范.md) | 规格目录、AC 编号、worktree 命名、索引状态 |
+| [编号登记册](编号登记册.md) | 领号制（F00X/CR/BUG/AC）与发布互斥锁唯一登记处 |
+| [GUARDRAILS](GUARDRAILS.md) | 十阶段边界与禁止越级 |
+| [features/index](features/index.md) | 全部需求规格索引与状态（固定五列） |
+| [错题本](错题本.md) | 已发生的违规、失效模式与预防措施（尾部追加） |
 
 ### 外部框架文档
 

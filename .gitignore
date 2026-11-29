@@ -483,6 +483,7 @@ $RECYCLE.BIN/
 
 # ─── DebugHelper ─────────────────────────────
 .local/
+.agents/worktrees/
 .env
 *.local.json
 agent.local.json
