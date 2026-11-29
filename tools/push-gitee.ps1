@@ -1,5 +1,5 @@
-﻿#!/usr/bin/env pwsh
-# 推送 Gitee（gitee.com:codeness/debughelper.git）。
+#!/usr/bin/env pwsh
+# 推送 Gitee（gitee.com:codeness/debugeverything.git）。
 #
 # 为什么需要这个脚本而不是直接 git push：
 #   1. 本机受限环境里 HTTPS 走 schannel 会报 SEC_E_NO_CREDENTIALS（TLS 层拿不到凭证）；

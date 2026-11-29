@@ -4,15 +4,15 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY global.json Directory.Build.props Directory.Packages.props ./
-COPY src/DebugHelper.Contracts/DebugHelper.Contracts.csproj src/DebugHelper.Contracts/
-COPY src/DebugHelper.Domain/DebugHelper.Domain.csproj src/DebugHelper.Domain/
-COPY src/DebugHelper.Application/DebugHelper.Application.csproj src/DebugHelper.Application/
-COPY src/DebugHelper.Infrastructure/DebugHelper.Infrastructure.csproj src/DebugHelper.Infrastructure/
-COPY src/DebugHelper.CloudAgent/DebugHelper.CloudAgent.csproj src/DebugHelper.CloudAgent/
-RUN dotnet restore src/DebugHelper.CloudAgent/DebugHelper.CloudAgent.csproj -m:1
+COPY src/DebugEverything.Contracts/DebugEverything.Contracts.csproj src/DebugEverything.Contracts/
+COPY src/DebugEverything.Domain/DebugEverything.Domain.csproj src/DebugEverything.Domain/
+COPY src/DebugEverything.Application/DebugEverything.Application.csproj src/DebugEverything.Application/
+COPY src/DebugEverything.Infrastructure/DebugEverything.Infrastructure.csproj src/DebugEverything.Infrastructure/
+COPY src/DebugEverything.CloudAgent/DebugEverything.CloudAgent.csproj src/DebugEverything.CloudAgent/
+RUN dotnet restore src/DebugEverything.CloudAgent/DebugEverything.CloudAgent.csproj -m:1
 
 COPY src/ src/
-RUN dotnet publish src/DebugHelper.CloudAgent/DebugHelper.CloudAgent.csproj -c Release -o /app -m:1 --no-restore
+RUN dotnet publish src/DebugEverything.CloudAgent/DebugEverything.CloudAgent.csproj -c Release -o /app -m:1 --no-restore
 
 FROM mcr.microsoft.com/dotnet/runtime:10.0 AS runtime
 WORKDIR /app
@@ -20,4 +20,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 ENV DOTNET_RUNNING_IN_CONTAINER=true
 COPY --from=build /app .
 USER $APP_UID
-ENTRYPOINT ["dotnet", "DebugHelper.CloudAgent.dll"]
+ENTRYPOINT ["dotnet", "DebugEverything.CloudAgent.dll"]

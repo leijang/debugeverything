@@ -1,6 +1,6 @@
 # 两个 Agent 的技术方案
 
-> 对象：`DebugHelper.Agent`（现场）与 `DebugHelper.CloudAgent`（云侧）。
+> 对象：`DebugEverything.Agent`（现场）与 `DebugEverything.CloudAgent`（云侧）。
 > 上游：[技术栈](../../specs/技术栈.md)、[002 技术方案](../../specs/features/002-接入契约与领域模型-20261119/技术方案.md)。
 > 本文回答「这两个 Agent 各自是什么、怎么跑、怎么协作、难在哪」。
 
@@ -41,14 +41,14 @@
 2. **一切靠文件传递**：证据包（现场→云）、升级包（云→现场），都是自描述、带哈希、可离线归档的制品。
 3. **服务端是唯一中枢**：两个 Agent 从不直连，权限、幂等、审计都在 Server 收口。
 
-## 3. 现场 Agent（DebugHelper.Agent）
+## 3. 现场 Agent（DebugEverything.Agent）
 
 ### 3.1 进程模型
 
 | 进程 | 何时运行 | 职责 |
 |---|---|---|
-| `DebugHelper.Agent`（主服务） | 开机自启（Windows Service / systemd） | 心跳、采集、上传、任务执行 |
-| `DebugHelper.Agent.Session` | 用户登录后自启（仅 WindowsUI） | 截图/录屏；主服务通过命名管道请求 |
+| `DebugEverything.Agent`（主服务） | 开机自启（Windows Service / systemd） | 心跳、采集、上传、任务执行 |
+| `DebugEverything.Agent.Session` | 用户登录后自启（仅 WindowsUI） | 截图/录屏；主服务通过命名管道请求 |
 | 本地 Kestrel（主服务内） | 常驻，**只监听 127.0.0.1:17800** | 现场报障页面 |
 
 为什么截图必须拆出独立进程：Windows 服务运行在 Session 0，**物理上访问不到用户桌面**。
@@ -103,7 +103,7 @@
 - **Agent 自己也是被升级对象**：走同一套包机制，但由独立的 updater 进程在替换后重启主服务，
   避免「自己覆盖自己」导致半写状态。
 
-## 4. 云侧 Agent（DebugHelper.CloudAgent）
+## 4. 云侧 Agent（DebugEverything.CloudAgent）
 
 ### 4.1 运行形态
 

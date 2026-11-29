@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>管理台 UI（Blazor Server 组件库），由 DebugEverything.Server 引用并托管；与后端同进程发布。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DebugEverything.Application\DebugEverything.Application.csproj" />
+    <ProjectReference Include="..\DebugEverything.Contracts\DebugEverything.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+</Project>

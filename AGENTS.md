@@ -1,11 +1,11 @@
-# AGENTS.md · DebugHelper 协作总入口
+# AGENTS.md · DebugEverything 协作总入口
 
 > **任何 AI 或人类在动手前，先读完本文件，再按顺序读下面「必读清单」。**
 > 违反本文件第 9 节红线 = 交付无效。
 
 ## 1. 这个项目是什么
 
-DebugHelper 是一个**开源、企业自行部署**的现场故障闭环平台：现场 Agent 发现异常并取证上传，
+DebugEverything 是一个**开源、企业自行部署**的现场故障闭环平台：现场 Agent 发现异常并取证上传，
 云侧 Agent 凭源码复现、修复、出包，现场 Agent 升级并回滚。技术基座 .NET 10 + Blazor Server。
 **不做 SaaS、不做商业版、不引入重型框架。**
 
@@ -43,11 +43,11 @@ DebugHelper 是一个**开源、企业自行部署**的现场故障闭环平台�
 
 ```bash
 # 构建与测试
-dotnet build DebugHelper.slnx -c Debug
+dotnet build DebugEverything.slnx -c Debug
 pwsh ./tools/test.ps1                                  # 跑全部测试（xUnit v3 进程内，不用 dotnet test）
 
 # 服务端 + 管理台（同一个进程，Blazor Server）
-dotnet run --project src/DebugHelper.Server            # http://localhost:5080（管理台在 /）
+dotnet run --project src/DebugEverything.Server            # http://localhost:5080（管理台在 /）
 
 # 一键（与 CI 同口径）
 pwsh ./build.ps1        # 或 bash ./build.sh
@@ -56,14 +56,14 @@ pwsh ./build.ps1        # 或 bash ./build.sh
 docker compose -f deploy/docker-compose.yml up -d
 
 # 数据库迁移
-dotnet ef migrations add <Name> -p src/DebugHelper.Infrastructure -s src/DebugHelper.Server
+dotnet ef migrations add <Name> -p src/DebugEverything.Infrastructure -s src/DebugEverything.Server
 ```
 
 ## 5. 领号、Worktree 与提交纪律（强制）
 
 1. **领号制**：选号前先 `git fetch`，以 `origin/develop` 上的 [specs/编号登记册.md](specs/编号登记册.md) 为准，追加登记并立即提交推送，推送成功即持有；领号后立即更新会话标题为 `编号-名称-日期`。
 2. **Worktree 隔离**：每个需求从 `develop`（冷启动无 `develop` 时先从 `main` 创建）切出独立分支与 worktree，统一置于 `.agents/worktrees/<需求编号>-<中文主题>/`（分支名 = 目录名；并行粒度升级时用 `<需求编号>-CR<XXX>-<中文主题>` 或 `<需求编号>-Task<XX>-<中文主题>`）。**禁止**在主工作目录或 `develop`/`main` 上直接开发。
-3. **并行隔离**：复用 worktree 前必须做占用检查；并行需求隔离端口、输出目录与专属数据库（`debughelper_feat_<编号>`）。
+3. **并行隔离**：复用 worktree 前必须做占用检查；并行需求隔离端口、输出目录与专属数据库（`debugeverything_feat_<编号>`）。
 4. **分提交纪律**：交付前只暂存本需求关联文件，不动无关改动；**业务代码与测试代码分开提交**，交付记录分别登记哈希。
 5. **发布与合并模型**：默认流程为 worktree 合并到 `develop` 并发布 `develop`；仅当用户明确要求上线生产时才走 `develop → main` 生产发布（发布前必须通过发布互斥三查）。
 6. **清理时序**：⑨ 复盘收口完成后，由 ⑩ 提交与推送提交遗留收口产物、**二次合并回 `develop`**，再普通 `git worktree remove` 清理 worktree 与需求数据库（需保留的数据先备份到 `.local/archives/`）。

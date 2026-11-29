@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/SampleApp/SampleApp.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/DebugEverything.Agent.Session/DebugEverything.Agent.Session.csproj" />
+    <Project Path="src/DebugEverything.Agent/DebugEverything.Agent.csproj" />
+    <Project Path="src/DebugEverything.Application/DebugEverything.Application.csproj" />
+    <Project Path="src/DebugEverything.CloudAgent/DebugEverything.CloudAgent.csproj" />
+    <Project Path="src/DebugEverything.Console/DebugEverything.Console.csproj" />
+    <Project Path="src/DebugEverything.Contracts/DebugEverything.Contracts.csproj" />
+    <Project Path="src/DebugEverything.Domain/DebugEverything.Domain.csproj" />
+    <Project Path="src/DebugEverything.Infrastructure/DebugEverything.Infrastructure.csproj" />
+    <Project Path="src/DebugEverything.Server/DebugEverything.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DebugEverything.Agent.Tests/DebugEverything.Agent.Tests.csproj" />
+    <Project Path="tests/DebugEverything.Application.Tests/DebugEverything.Application.Tests.csproj" />
+    <Project Path="tests/DebugEverything.Contracts.Tests/DebugEverything.Contracts.Tests.csproj" />
+    <Project Path="tests/DebugEverything.Domain.Tests/DebugEverything.Domain.Tests.csproj" />
+    <Project Path="tests/DebugEverything.E2E/DebugEverything.E2E.csproj" />
+    <Project Path="tests/DebugEverything.Server.Tests/DebugEverything.Server.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env pwsh
+#!/usr/bin/env pwsh
 # 运行全部测试项目。
 #
 # 为什么不用 `dotnet test`：
@@ -14,17 +14,17 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
 $projects = @(
-    'tests/DebugHelper.Contracts.Tests/DebugHelper.Contracts.Tests.csproj',
-    'tests/DebugHelper.Domain.Tests/DebugHelper.Domain.Tests.csproj',
-    'tests/DebugHelper.Application.Tests/DebugHelper.Application.Tests.csproj',
-    'tests/DebugHelper.Agent.Tests/DebugHelper.Agent.Tests.csproj',
-    'tests/DebugHelper.Server.Tests/DebugHelper.Server.Tests.csproj',
-    'tests/DebugHelper.E2E/DebugHelper.E2E.csproj'
+    'tests/DebugEverything.Contracts.Tests/DebugEverything.Contracts.Tests.csproj',
+    'tests/DebugEverything.Domain.Tests/DebugEverything.Domain.Tests.csproj',
+    'tests/DebugEverything.Application.Tests/DebugEverything.Application.Tests.csproj',
+    'tests/DebugEverything.Agent.Tests/DebugEverything.Agent.Tests.csproj',
+    'tests/DebugEverything.Server.Tests/DebugEverything.Server.Tests.csproj',
+    'tests/DebugEverything.E2E/DebugEverything.E2E.csproj'
 )
 
 if (-not $SkipBuild) {
     Write-Host '== 构建测试项目 ==' -ForegroundColor Cyan
-    dotnet build (Join-Path $root 'DebugHelper.slnx') -c Debug -m:1 | Out-Host
+    dotnet build (Join-Path $root 'DebugEverything.slnx') -c Debug -m:1 | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "构建失败（exit $LASTEXITCODE）" }
 }
 

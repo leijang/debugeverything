@@ -1,4 +1,4 @@
-/* DebugHelper 管理台 · 原型交互（无框架、无构建、file:// 可直接打开） */
+/* DebugEverything 管理台 · 原型交互（无框架、无构建、file:// 可直接打开） */
 (function () {
   var D = window.DH_DATA;
 
@@ -323,8 +323,8 @@
       '<h1 class="page-title">接入程序</h1>' + steps +
       '<div class="card">' +
       '<div class="card-title">契约已保存，复制下列命令到现场服务器执行</div>' +
-      '<pre class="log-view" style="max-height:220px">curl -fsSL https://debughelper.example.com/install.sh | sh -s -- \\\n' +
-      '  --server https://debughelper.example.com \\\n' +
+      '<pre class="log-view" style="max-height:220px">curl -fsSL https://debugeverything.example.com/install.sh | sh -s -- \\\n' +
+      '  --server https://debugeverything.example.com \\\n' +
       '  --token dh_site_7f3c9a2b1e \\\n' +
       '  --app mes-main</pre>' +
       '<div class="small muted mt-3">安装后 Agent 会自动注册并开始心跳；契约可在管理台随时修改，旧契约自动失效。</div>' +
@@ -613,7 +613,7 @@
     }
     return (
       '<div class="report-shell">' +
-      '<div class="report-head"><div class="logo">DebugHelper 现场报障</div>' +
+      '<div class="report-head"><div class="logo">DebugEverything 现场报障</div>' +
       '<div class="sub">MES 主系统 · 杭州一厂 · Agent 1.4.2</div></div>' +
       '<div class="card">' +
       '<div class="steps">' +

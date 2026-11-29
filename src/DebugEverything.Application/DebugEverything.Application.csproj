@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>用例编排：工单流转、证据接收、发布编排、策略求值。不出现 EF/SQL/HTTP 细节。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DebugEverything.Domain\DebugEverything.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

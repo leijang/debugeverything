@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Description>DebugHelper 线协议 DTO 与制品 manifest 模型（零业务依赖）。</Description>
-  </PropertyGroup>
-
-</Project>

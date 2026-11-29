@@ -1,20 +1,20 @@
-name: debughelper
+name: debugeverything
 
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: debughelper-postgres
+    container_name: debugeverything-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: debughelper
-      POSTGRES_USER: debughelper
-      POSTGRES_PASSWORD: ${DEBUGHELPER_DB_PASSWORD:-debughelper}
+      POSTGRES_DB: debugeverything
+      POSTGRES_USER: debugeverything
+      POSTGRES_PASSWORD: ${DEBUGEVERYTHING_DB_PASSWORD:-debugeverything}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U debughelper -d debughelper"]
+      test: ["CMD-SHELL", "pg_isready -U debugeverything -d debugeverything"]
       interval: 5s
       timeout: 5s
       retries: 12
@@ -23,7 +23,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/docker/Dockerfile.server
-    container_name: debughelper-server
+    container_name: debugeverything-server
     restart: unless-stopped
     depends_on:
       postgres:
@@ -31,10 +31,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
-      DEBUGHELPER_DB_CONNECTION: Host=postgres;Port=5432;Database=debughelper;Username=debughelper;Password=${DEBUGHELPER_DB_PASSWORD:-debughelper}
-      DEBUGHELPER_STORAGE_PROVIDER: local
-      DEBUGHELPER_STORAGE_PATH: /data/storage
-      DEBUGHELPER_KEYS_PATH: /data/keys
+      DEBUGEVERYTHING_DB_CONNECTION: Host=postgres;Port=5432;Database=debugeverything;Username=debugeverything;Password=${DEBUGEVERYTHING_DB_PASSWORD:-debugeverything}
+      DEBUGEVERYTHING_STORAGE_PROVIDER: local
+      DEBUGEVERYTHING_STORAGE_PATH: /data/storage
+      DEBUGEVERYTHING_KEYS_PATH: /data/keys
     ports:
       - "5080:8080"
     volumes:
@@ -45,7 +45,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/docker/Dockerfile.cloudagent
-    container_name: debughelper-cloudagent
+    container_name: debugeverything-cloudagent
     restart: unless-stopped
     profiles: ["agent"]
     depends_on:
@@ -53,8 +53,8 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      DEBUGHELPER_DB_CONNECTION: Host=postgres;Port=5432;Database=debughelper;Username=debughelper;Password=${DEBUGHELPER_DB_PASSWORD:-debughelper}
-      DEBUGHELPER_WORKSPACE_PATH: /data/workspace
+      DEBUGEVERYTHING_DB_CONNECTION: Host=postgres;Port=5432;Database=debugeverything;Username=debugeverything;Password=${DEBUGEVERYTHING_DB_PASSWORD:-debugeverything}
+      DEBUGEVERYTHING_WORKSPACE_PATH: /data/workspace
     volumes:
       - workspace:/data
 

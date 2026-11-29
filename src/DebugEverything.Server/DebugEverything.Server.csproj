@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>组合根：Web API + SignalR + 前端静态资源托管。</Description>
+    <UserSecretsId>debugeverything-server</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DebugEverything.Application\DebugEverything.Application.csproj" />
+    <ProjectReference Include="..\DebugEverything.Infrastructure\DebugEverything.Infrastructure.csproj" />
+    <ProjectReference Include="..\DebugEverything.Contracts\DebugEverything.Contracts.csproj" />
+    <ProjectReference Include="..\DebugEverything.Console\DebugEverything.Console.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+</Project>

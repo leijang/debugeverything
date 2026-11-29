@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>外部世界适配：EF Core、对象存储、git CLI、LLM 客户端、通知、加密。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DebugEverything.Domain\DebugEverything.Domain.csproj" />
+    <ProjectReference Include="..\DebugEverything.Application\DebugEverything.Application.csproj" />
+    <ProjectReference Include="..\DebugEverything.Contracts\DebugEverything.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+</Project>

@@ -20,7 +20,7 @@
   </PropertyGroup>
 
   <!-- 测试项目统一声明为不可打包 -->
-  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('DebugHelper.')) And $(MSBuildProjectName.EndsWith('.Tests'))">
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('DebugEverything.')) And $(MSBuildProjectName.EndsWith('.Tests'))">
     <IsPackable>false</IsPackable>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>

@@ -5,7 +5,7 @@
 ## [未发布]
 
 ### 变更
-- 管理台前端由 React 19 + Vite 改为 **Blazor Server**（`src/DebugHelper.Console`，Razor 类库，与 Server 同进程）。
+- 管理台前端由 React 19 + Vite 改为 **Blazor Server**（`src/DebugEverything.Console`，Razor 类库，与 Server 同进程）。
   移除 Node/pnpm/Vite/TypeScript 工具链，整套产品只需 .NET SDK。
 
 ### 新增

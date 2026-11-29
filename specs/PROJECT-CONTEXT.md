@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 |---|---|
-| 项目名 | DebugHelper |
+| 项目名 | DebugEverything |
 | 一句话定位 | 多现场部署软件的「故障取证 → 云端复现 → 修复 → 发布 → 回滚」闭环平台 |
 | 形态 | **开源、企业自行部署**的软件产品（Apache-2.0），**不做 SaaS、不做商业版** |
 | 规模目标 | 数十个现场，每现场 1~3 个被监控程序 |
@@ -79,11 +79,11 @@
 |---|---|
 | `{{目标集成分支}}` | `develop`（生产发布分支为 `main`，仅按需由 `develop → main` 发布） |
 | `{{worktree 路径与分支命名}}` | `.agents/worktrees/<需求编号>-<中文主题>/`（分支名 = 目录名；详见 [规格创建规范](规格创建规范.md) §3.3） |
-| `{{构建命令}}` | `dotnet build DebugHelper.slnx -c Debug` |
+| `{{构建命令}}` | `dotnet build DebugEverything.slnx -c Debug` |
 | `{{测试命令}}` | `pwsh ./tools/test.ps1`（逐项目 `dotnet run`，xUnit v3 + MTP；不用 `dotnet test`） |
-| `{{宿主启动方式}}` | `dotnet run --project src/DebugHelper.Server`（默认 http://localhost:5080，管理台在 `/`，API 在 `/api/v1`）；整套 `docker compose -f deploy/docker-compose.yml up` |
+| `{{宿主启动方式}}` | `dotnet run --project src/DebugEverything.Server`（默认 http://localhost:5080，管理台在 `/`，API 在 `/api/v1`）；整套 `docker compose -f deploy/docker-compose.yml up` |
 | `{{框架文档路径}}` | 见「权威文档入口」 |
-| `{{需求数据库隔离方式}}` | 每个需求一个 PostgreSQL 数据库 `debughelper_feat_<需求编号>`，连接串走环境变量 `DEBUGHELPER_DB_CONNECTION`（开发期用 `dotnet user-secrets`），禁止写进仓库 |
+| `{{需求数据库隔离方式}}` | 每个需求一个 PostgreSQL 数据库 `debugeverything_feat_<需求编号>`，连接串走环境变量 `DEBUGEVERYTHING_DB_CONNECTION`（开发期用 `dotnet user-secrets`），禁止写进仓库 |
 | `{{归档目录}}` | `.local/archives/`（已进 .gitignore） |
 
 ## 6. 术语表
