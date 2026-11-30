@@ -30,7 +30,7 @@ DebugEverything 是一个**开源、企业自行部署**的现场故障闭环平
 
 ```text
 ① 需求分析 → ② UI 设计稿(涉及 UI 时) → ③ 技术设计 → ④ 任务规划 → ⑤ 实现(TDD)
-→ ⑥ 代码复核 → ⑦ 黑盒验收 → ⑧ 合并与发布 → ⑨ 复盘收口 → ⑩ 提交与推送
+→ ⑥ 代码复核 → ⑦ 黑盒验收 → ⑧ 合并前检查 → ⑨ 复盘收口 → ⑩ 提交与推送（一次性合并 develop）
 ```
 
 **默认连续推进**：阶段间衔接不设节奏门，当前阶段满足准出证据后直接进入下一阶段；
@@ -65,8 +65,8 @@ dotnet ef migrations add <Name> -p src/DebugEverything.Infrastructure -s src/Deb
 2. **Worktree 隔离**：每个需求从 `develop`（冷启动无 `develop` 时先从 `main` 创建）切出独立分支与 worktree，统一置于 `.agents/worktrees/<需求编号>-<中文主题>/`（分支名 = 目录名；并行粒度升级时用 `<需求编号>-CR<XXX>-<中文主题>` 或 `<需求编号>-Task<XX>-<中文主题>`）。**禁止**在主工作目录或 `develop`/`main` 上直接开发。
 3. **并行隔离**：复用 worktree 前必须做占用检查；并行需求隔离端口、输出目录与专属数据库（`debugeverything_feat_<编号>`）。
 4. **分提交纪律**：交付前只暂存本需求关联文件，不动无关改动；**业务代码与测试代码分开提交**，交付记录分别登记哈希。
-5. **发布与合并模型**：默认流程为 worktree 合并到 `develop` 并发布 `develop`；仅当用户明确要求上线生产时才走 `develop → main` 生产发布（发布前必须通过发布互斥三查）。
-6. **清理时序**：⑨ 复盘收口完成后，由 ⑩ 提交与推送提交遗留收口产物、**二次合并回 `develop`**，再普通 `git worktree remove` 清理 worktree 与需求数据库（需保留的数据先备份到 `.local/archives/`）。
+5. **合并与发布模型（唯一定义处 = speceverything skill）**：直接按 `speceverything-feature-release-deploy` 执行——⑧ 只做合并前检查（验收通过、对齐 `origin/develop`），**不合并**；发布（集成环境批次发布，或按需生产上线、只从 `main` 发）是管道外独立动作。
+6. **合并与清理时序**：不自定规则，直接按 `speceverything-feature-commit-push` §4.1 执行——⑩ 提交推送收口产物后，将需求分支**一次性合并**回 `develop`（本需求唯一一次合并），再清理 worktree 与需求数据库（需保留的数据先备份到 `.local/archives/`）。
 
 ## 6. 强制闭环步骤
 
@@ -75,7 +75,7 @@ dotnet ef migrations add <Name> -p src/DebugEverything.Infrastructure -s src/Deb
 | 执行反省（七问量化） | 每个 Task 提交前 | 写在 `任务规划.md` 该任务小节 | 不得提交 |
 | 代码复核（三维度） | 编码完成、黑盒验收前 | `编码复核.md`（C1/C2/C3 处置） | 不得进入黑盒验收 |
 | 黑盒验收与截图 | 涉及 UI/交互的实现后 | `测试用例.md` + `验收截图/`（落盘 + 会话渲染双轨）+ 原型对比 | 保持「已实现/待验收」 |
-| 发布互斥与发布记录 | 合并与发布时 | `编号登记册.md` 发布锁 + `交付记录.md` 发布记录 | 不得发布 / 不得声明上线完成 |
+| 发布互斥与发布记录 | 管道外发布动作执行时 | 发布互斥三查（release-deploy §2.3）+ `交付记录.md` 发布记录 | 不得发布 / 不得声明上线完成 |
 | 种子数据评估 | 复盘收口时 | 写在 `交付记录.md` | 不得关闭交付 |
 | 过程复盘与知识沉淀 | 合并发布后 | `过程复盘.md`（含效率排查与两级沉淀清单） | 不得关闭交付 |
 | 会话交接 | 交付完成且建议换会话时 | `docs/开发记录/<需求目录名>/交接-*.md` | 不得声称「全部完成」 |
@@ -99,7 +99,7 @@ dotnet ef migrations add <Name> -p src/DebugEverything.Infrastructure -s src/Deb
 - 编码/提交/测试/AI 协议 → [specs/开发规范.md](specs/开发规范.md)
 - 阶段边界与越级拦截 → [specs/GUARDRAILS.md](specs/GUARDRAILS.md)
 - 规格目录、编号与命名规则 → [specs/规格创建规范.md](specs/规格创建规范.md)
-- 编号领取与发布互斥锁 → [specs/编号登记册.md](specs/编号登记册.md)
+- 编号领取 → [specs/编号登记册.md](specs/编号登记册.md)
 - 需求状态索引 → [specs/features/index.md](specs/features/index.md)
 
 ## 9. 红线（违反即返工）

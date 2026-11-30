@@ -27,9 +27,9 @@
 | ⑤ 功能实现 | `speceverything-feature-implementation` | 需求变更、推翻方案、兜底式实现、主目录直写 | 任务规划确认、推进模式已确认、需求 worktree 已建 | 先搜现有实现留痕；每任务 RED→GREEN→REFACTOR + 业务/测试分提交 + 七问执行反省块；`docs/开发记录/<需求目录>/` 阶段报告；`index.md` 置「开发中」 |
 | ⑥ 代码复核 | `speceverything-feature-code-review` | 跳过复核直进验收、忽略架构漂移 | 编码与单测全绿 | `编码复核.md`（过度设计/架构符合性/开发规范三维度通过，C1 已修、C2/C3 已路由）；`index.md` 置「已实现/待验收」 |
 | ⑦ 黑盒验收 | `speceverything-feature-blackbox-test` | 以单测/静态图替代真实入口操作、只落盘不展示 | 代码复核通过、CI 级构建测试全绿 | `测试用例.md` + 真实入口操作 + `验收截图/`（双轨：落盘 + 会话当即渲染）+ 原型对比报告 + 用户验收确认 |
-| ⑧ 合并与发布 | `speceverything-feature-release-deploy` | 跳过发布互斥三查、从 `develop`/功能分支直接发生产 | 黑盒验收通过、发布互斥三查通过 | worktree 合并到 `develop` 并发布 `develop`（按需才走 `develop → main` 生产发布）；回读实核 + 发布后验收；`交付记录.md` 含发布记录；`index.md` 置「已完成」 |
-| ⑨ 复盘收口 | `speceverything-feature-summary` | 跳过种子评估、口头沉淀、不量化效率 | 合并与发布完成 | `交付记录.md` 含种子数据评估结论；`过程复盘.md` 含效率排查与两级沉淀清单；按需产出 `docs/开发记录/<需求目录>/交接-*.md` |
-| ⑩ 提交与推送 | `speceverything-feature-commit-push` | 提交无关文件、秘密入库、`--force` 推送或强删 worktree | 复盘收口完成 | 遗留收口产物提交并推送 → 二次合并到 `develop` → 清理 worktree 与需求数据库 → `交付记录.md` 登记哈希与清理结果 |
+| ⑧ 合并前检查 | `speceverything-feature-release-deploy` | 跳过验收证据核对、不对齐 `origin/develop` | 黑盒验收通过、worktree 对齐最新 `origin/develop` | 完成合并前检查（**不合并**，合并由 ⑩ 一次执行）；发布为管道外独立动作，按需触发（发布互斥三查 + 回读实核 + 发布记录归 release-deploy 管） |
+| ⑨ 复盘收口 | `speceverything-feature-summary` | 跳过种子评估、口头沉淀、不量化效率 | 验收通过（合并由 ⑩ 执行） | `交付记录.md` 含种子数据评估结论；`过程复盘.md` 含效率排查与两级沉淀清单；按需产出 `docs/开发记录/<需求目录>/交接-*.md` |
+| ⑩ 提交与推送 | `speceverything-feature-commit-push` | 提交无关文件、秘密入库、`--force` 推送或强删 worktree | 复盘收口完成 | 遗留收口产物提交并推送 → **一次性合并到 `develop`**（本需求唯一一次合并）→ 清理 worktree 与需求数据库 → `交付记录.md` 登记哈希与清理结果；`index.md` 置「已完成」 |
 
 ## 3. 越级判定（即刻停止并纠正）
 
